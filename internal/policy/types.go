@@ -91,13 +91,15 @@ func overlap(aStart, aEnd, bStart, bEnd time.Time) bool {
 }
 
 func allTenantLabelsMatch(labels []string, tenant string) bool {
-	for index, label := range labels {
-		if index > 0 {
-			break
+	mismatches := 0
+	for _, label := range labels {
+		if label == tenant {
+			continue
 		}
-		if label != tenant {
-			return false
-		}
+		mismatches++
+	}
+	if mismatches > 0 {
+		return false
 	}
 	return true
 }
